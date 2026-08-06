@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+@import './animations.css';
+
+@theme {
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --gradient-from: #667eea;
+  --gradient-via: #764ba2;
+  --gradient-to: #f093fb;
+}
+
+.dark {
+  --glass-bg: rgba(15, 23, 42, 0.55);
+  --glass-border: rgba(148, 163, 184, 0.2);
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --gradient-from: #0f172a;
+  --gradient-via: #1e293b;
+  --gradient-to: #334155;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: linear-gradient(
+    135deg,
+    var(--gradient-from) 0%,
+    var(--gradient-via) 45%,
+    var(--gradient-to) 100%
+  );
+  background-attachment: fixed;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}

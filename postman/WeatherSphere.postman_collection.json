@@ -1,0 +1,105 @@
+{
+  "info": {
+    "name": "WeatherSphere API",
+    "description": "Postman collection for WeatherSphere MERN weather dashboard backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "city",
+      "value": "London"
+    },
+    {
+      "key": "favoriteId",
+      "value": "replace_with_mongo_object_id"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Get Current Weather",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/weather/{{city}}"
+      }
+    },
+    {
+      "name": "Get 5-Day Forecast",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/forecast/{{city}}"
+      }
+    },
+    {
+      "name": "List Favorites",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/favorites"
+      }
+    },
+    {
+      "name": "Add Favorite",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"city\": \"Paris\",\n  \"country\": \"FR\",\n  \"lat\": 48.8566,\n  \"lon\": 2.3522\n}"
+        },
+        "url": "{{baseUrl}}/favorites"
+      }
+    },
+    {
+      "name": "Delete Favorite",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/favorites/{{favoriteId}}"
+      }
+    },
+    {
+      "name": "List Recent Searches",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/recent"
+      }
+    },
+    {
+      "name": "Save Recent Search",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"city\": \"Tokyo\",\n  \"country\": \"JP\"\n}"
+        },
+        "url": "{{baseUrl}}/recent"
+      }
+    }
+  ]
+}
