@@ -1,97 +1,188 @@
-import { FiHeart, FiMapPin } from 'react-icons/fi';
+import { motion } from 'framer-motion';
+import {
+  FiHeart, FiMapPin, FiWind, FiEye, FiThermometer,
+  FiSunrise, FiSunset, FiCloud, FiNavigation, FiGlobe, FiActivity,
+} from 'react-icons/fi';
+import { WiBarometer, WiHumidity } from 'react-icons/wi';
 
 const iconUrl = (icon) => `https://openweathermap.org/img/wn/${icon}@4x.png`;
 
 const formatTime = (unixSeconds, timezoneOffset) => {
-  const date = new Date((unixSeconds + timezoneOffset) * 1000);
-  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const d = new Date((unixSeconds + timezoneOffset) * 1000);
+  return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' });
 };
 
-const Stat = ({ label, value }) => (
-  <div className="rounded-xl bg-white/10 px-3 py-2">
-    <p className="text-xs text-white/70">{label}</p>
-    <p className="text-sm font-semibold text-white">{value}</p>
-  </div>
-);
+const formatTimezone = (offset) => {
+  const h = Math.abs(Math.floor(offset / 3600));
+  const m = Math.abs((offset % 3600) / 60);
+  const sign = offset >= 0 ? '+' : '-';
+  return `UTC${sign}${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+};
 
-export default function WeatherCard({
-  weather,
-  isFavorite,
-  onToggleFavorite,
-  favoriteLoading,
-}) {
+function StatCard({ icon: Icon, label, value, accent = false }) {
+  return (
+    <motion.div
+      whileHover={{ y: -3, scale: 1.02 }}
+      transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+      className="stat-card flex items-start gap-3"
+    >
+      <div
+        className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+        style={{ background: accent ? 'var(--accent-glow)' : 'var(--glass-bg)', color: accent ? 'var(--accent)' : 'var(--text-muted)' }}
+      >
+        <Icon size={16} />
+      </div>
+      <div className="min-w-0">
+        <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>{label}</p>
+        <p className="mt-0.5 text-sm font-semibold leading-tight" style={{ color: 'var(--text-primary)' }}>{value}</p>
+      </div>
+    </motion.div>
+  );
+}
+
+const containerVariants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.05 } },
+};
+const itemVariants = {
+  hidden: { opacity: 0, y: 12 },
+  show:   { opacity: 1, y: 0, transition: { duration: 0.3 } },
+};
+
+export default function WeatherCard({ weather, isFavorite, onToggleFavorite, favoriteLoading }) {
   if (!weather) return null;
 
   const {
-    city,
-    country,
-    description,
-    icon,
-    temperature,
-    feelsLike,
-    humidity,
-    pressure,
-    windSpeed,
-    visibility,
-    clouds,
-    lat,
-    lon,
-    timezone,
-    sunrise,
-    sunset,
+    city, country, description, icon,
+    temperature, feelsLike, humidity, pressure,
+    windSpeed, visibility, clouds, lat, lon,
+    timezone, sunrise, sunset,
   } = weather;
 
+  const stats = [
+    { icon: FiThermometer,  label: 'Feels Like',  value: `${Math.round(feelsLike)}°C`,                    accent: true },
+    { icon: WiHumidity,     label: 'Humidity',    value: `${humidity}%` },
+    { icon: WiBarometer,    label: 'Pressure',    value: `${pressure} hPa` },
+    { icon: FiWind,         label: 'Wind Speed',  value: `${windSpeed} m/s` },
+    { icon: FiEye,          label: 'Visibility',  value: `${(visibility / 1000).toFixed(1)} km` },
+    { icon: FiCloud,        label: 'Cloud Cover', value: `${clouds}%` },
+    { icon: FiSunrise,      label: 'Sunrise',     value: formatTime(sunrise, timezone) },
+    { icon: FiSunset,       label: 'Sunset',      value: formatTime(sunset,  timezone) },
+    { icon: FiGlobe,        label: 'Timezone',    value: formatTimezone(timezone) },
+    { icon: FiNavigation,   label: 'Latitude',    value: `${lat.toFixed(3)}°` },
+    { icon: FiNavigation,   label: 'Longitude',   value: `${lon.toFixed(3)}°` },
+    { icon: FiActivity,     label: 'Country',     value: country },
+  ];
+
   return (
-    <section className="weather-card-hover glass-panel animate-fade-in-up rounded-3xl p-6 md:p-8">
+    <motion.section
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
+      className="glass-panel rounded-3xl p-6 md:p-8"
+      id="weather-card"
+    >
+      {/* ── Top row: location + icon ── */}
       <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-        <div>
-          <div className="flex items-center gap-2 text-white/90">
-            <FiMapPin aria-hidden />
-            <h2 className="text-2xl font-bold text-white">
-              {city}, {country}
+        {/* Left: city info + temp */}
+        <div className="flex-1">
+          <div className="flex items-center gap-2">
+            <FiMapPin size={16} style={{ color: 'var(--text-accent)' }} />
+            <h2 className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>
+              {city}
+              <span className="ml-2 text-base font-medium" style={{ color: 'var(--text-muted)' }}>
+                {country}
+              </span>
             </h2>
           </div>
-          <p className="mt-1 capitalize text-white/80">{description}</p>
-          <p className="mt-4 text-5xl font-bold text-white md:text-6xl">
-            {Math.round(temperature)}&deg;C
+
+          <p className="mt-1 text-sm capitalize font-medium" style={{ color: 'var(--text-muted)' }}>
+            {description}
           </p>
-          <p className="mt-1 text-white/80">Feels like {Math.round(feelsLike)}&deg;C</p>
-          <button
+
+          {/* Big temperature */}
+          <motion.p
+            className="mt-5 font-black leading-none"
+            style={{
+              fontSize: 'clamp(4rem, 10vw, 7rem)',
+              color: 'var(--text-primary)',
+              letterSpacing: '-0.04em',
+            }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
+            {Math.round(temperature)}
+            <span
+              className="text-3xl font-semibold"
+              style={{ color: 'var(--text-muted)', verticalAlign: 'super', fontSize: '2rem' }}
+            >
+              °C
+            </span>
+          </motion.p>
+
+          {/* Favorite button */}
+          <motion.button
             type="button"
             onClick={onToggleFavorite}
             disabled={favoriteLoading}
-            className={`mt-4 inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+            className="mt-5 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all disabled:opacity-60"
+            style={
               isFavorite
-                ? 'bg-rose-500/80 text-white hover:bg-rose-500'
-                : 'bg-white/15 text-white hover:bg-white/25'
-            } disabled:opacity-60`}
+                ? { background: 'linear-gradient(135deg, #f43f5e, #e11d48)', color: '#ffffff', boxShadow: '0 4px 14px rgba(244,63,94,0.35)' }
+                : { background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', color: 'var(--text-primary)' }
+            }
+            id="favorite-toggle-btn"
           >
-            <FiHeart className={isFavorite ? 'fill-current' : ''} />
+            <motion.span
+              animate={isFavorite ? { scale: [1, 1.3, 1] } : { scale: 1 }}
+              transition={{ duration: 0.3 }}
+            >
+              <FiHeart className={isFavorite ? 'fill-current' : ''} size={15} />
+            </motion.span>
             {isFavorite ? 'Remove Favorite' : 'Add to Favorites'}
-          </button>
+          </motion.button>
         </div>
 
-        <div className="flex flex-col items-center">
+        {/* Right: weather icon */}
+        <motion.div
+          className="flex flex-col items-center gap-2"
+          animate={{ y: [0, -10, 0] }}
+          transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
+        >
           <img
             src={iconUrl(icon)}
             alt={description}
-            className="h-32 w-32 drop-shadow-lg md:h-40 md:w-40"
+            className="h-36 w-36 drop-shadow-2xl md:h-44 md:w-44"
+            style={{ filter: 'drop-shadow(0 8px 24px rgba(0,0,0,0.25))' }}
           />
-        </div>
+          <span
+            className="rounded-full px-3 py-1 text-xs font-semibold capitalize"
+            style={{ background: 'var(--accent-glow)', color: 'var(--text-accent)', border: '1px solid var(--glass-border)' }}
+          >
+            {description}
+          </span>
+        </motion.div>
       </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        <Stat label="Humidity" value={`${humidity}%`} />
-        <Stat label="Pressure" value={`${pressure} hPa`} />
-        <Stat label="Wind" value={`${windSpeed} m/s`} />
-        <Stat label="Visibility" value={`${(visibility / 1000).toFixed(1)} km`} />
-        <Stat label="Clouds" value={`${clouds}%`} />
-        <Stat label="Timezone" value={`UTC${timezone >= 0 ? '+' : ''}${timezone / 3600}`} />
-        <Stat label="Latitude" value={lat.toFixed(2)} />
-        <Stat label="Longitude" value={lon.toFixed(2)} />
-        <Stat label="Sunrise" value={formatTime(sunrise, timezone)} />
-        <Stat label="Sunset" value={formatTime(sunset, timezone)} />
-      </div>
-    </section>
+      {/* ── Divider ── */}
+      <div className="my-6 h-px" style={{ background: 'var(--glass-border)' }} />
+
+      {/* ── Stats grid ── */}
+      <motion.div
+        className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"
+        variants={containerVariants}
+        initial="hidden"
+        animate="show"
+      >
+        {stats.map((s) => (
+          <motion.div key={`${s.label}-${s.value}`} variants={itemVariants}>
+            <StatCard {...s} />
+          </motion.div>
+        ))}
+      </motion.div>
+    </motion.section>
   );
 }

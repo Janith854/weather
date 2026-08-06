@@ -3,11 +3,13 @@ import { fetchCurrentWeather, fetchForecast } from '../services/weatherApi.js';
 import { useFavorites } from '../context/FavoritesContext.jsx';
 import { useOnlineStatus } from './useOnlineStatus.js';
 import { useToast } from '../context/ToastContext.jsx';
+import { useWeatherTheme, getWeatherTheme } from '../context/WeatherContext.jsx';
 
 export function useWeatherSearch() {
   const online = useOnlineStatus();
   const toast = useToast();
   const { recordRecentSearch } = useFavorites();
+  const { setWeatherTheme } = useWeatherTheme();
 
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(false);
@@ -43,6 +45,10 @@ export function useWeatherSearch() {
         setForecast(forecastData);
         setQuery(weatherData.city);
 
+        // Update the animated background theme
+        const theme = getWeatherTheme(weatherData.weatherMain ?? weatherData.description, weatherData.icon);
+        setWeatherTheme(theme);
+
         await recordRecentSearch({
           city: weatherData.city,
           country: weatherData.country,
@@ -56,7 +62,7 @@ export function useWeatherSearch() {
         setLoading(false);
       }
     },
-    [query, online, recordRecentSearch, toast]
+    [query, online, recordRecentSearch, toast, setWeatherTheme]
   );
 
   return {

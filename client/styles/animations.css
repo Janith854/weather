@@ -1,61 +1,155 @@
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+
+/* --- Entrance --- */
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes pulse-soft {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.55;
-  }
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* --- Shimmer / Skeleton --- */
 @keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
 }
 
-.animate-fade-in-up {
-  animation: fadeInUp 0.45s ease-out both;
+/* --- Pulse --- */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
 }
 
-.animate-pulse-soft {
-  animation: pulse-soft 1.5s ease-in-out infinite;
+/* --- Cloud drift --- */
+@keyframes cloudDriftLeft {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(-40px); }
+  100% { transform: translateX(0); }
 }
+
+@keyframes cloudDriftRight {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(40px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes cloudFloat {
+  0%   { transform: translateY(0) translateX(0); }
+  33%  { transform: translateY(-12px) translateX(8px); }
+  66%  { transform: translateY(-6px) translateX(-6px); }
+  100% { transform: translateY(0) translateX(0); }
+}
+
+/* --- Rain --- */
+@keyframes rainDrop {
+  0%   { transform: translateY(-100px) translateX(0); opacity: 0.8; }
+  100% { transform: translateY(100vh)  translateX(-40px); opacity: 0; }
+}
+
+/* --- Snow --- */
+@keyframes snowFall {
+  0%   { transform: translateY(-20px) translateX(0) rotate(0deg);   opacity: 0.9; }
+  50%  { transform: translateY(50vh)  translateX(30px) rotate(180deg); }
+  100% { transform: translateY(100vh) translateX(-20px) rotate(360deg); opacity: 0.2; }
+}
+
+/* --- Stars --- */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.4); }
+}
+
+/* --- Lightning --- */
+@keyframes lightning {
+  0%, 90%, 100% { opacity: 0; }
+  92%, 96%      { opacity: 0.7; }
+  94%            { opacity: 0.3; }
+}
+
+/* --- Floating (hero illustration) --- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-14px); }
+}
+
+/* --- Glow pulse --- */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px var(--accent-glow, rgba(59,130,246,0.3)); }
+  50%       { box-shadow: 0 0 40px var(--accent-glow, rgba(59,130,246,0.5)); }
+}
+
+/* --- Sun rotate --- */
+@keyframes sunRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* --- Spin (search loading) --- */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- Fog drift --- */
+@keyframes fogDrift {
+  0%   { transform: translateX(-5%) scaleX(1.05); opacity: 0.6; }
+  50%  { transform: translateX(5%)  scaleX(0.98); opacity: 0.8; }
+  100% { transform: translateX(-5%) scaleX(1.05); opacity: 0.6; }
+}
+
+/* --- Bounce in --- */
+@keyframes bounceIn {
+  0%   { opacity: 0; transform: scale(0.5); }
+  60%  { opacity: 1; transform: scale(1.08); }
+  80%  { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+
+.animate-fade-in-up  { animation: fadeInUp 0.45s ease-out both; }
+.animate-fade-in     { animation: fadeIn   0.35s ease-out both; }
+.animate-scale-in    { animation: scaleIn  0.35s ease-out both; }
+.animate-float       { animation: float    4s ease-in-out infinite; }
+.animate-pulse-soft  { animation: pulse-soft 1.8s ease-in-out infinite; }
+.animate-glow-pulse  { animation: glowPulse  2s ease-in-out infinite; }
+.animate-bounce-in   { animation: bounceIn   0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.animate-spin        { animation: spin 0.8s linear infinite; }
+.animate-cloud-left  { animation: cloudDriftLeft  12s ease-in-out infinite; }
+.animate-cloud-right { animation: cloudDriftRight 15s ease-in-out infinite; }
+.animate-cloud-float { animation: cloudFloat      20s ease-in-out infinite; }
 
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.08) 25%,
-    rgba(255, 255, 255, 0.22) 50%,
-    rgba(255, 255, 255, 0.08) 75%
+    var(--skeleton-from, rgba(255,255,255,0.08)) 25%,
+    var(--skeleton-via,  rgba(255,255,255,0.22)) 50%,
+    var(--skeleton-from, rgba(255,255,255,0.08)) 75%
   );
   background-size: 200% 100%;
-  animation: shimmer 1.4s infinite linear;
+  animation: shimmer 1.5s infinite linear;
 }
 
 .search-glow:focus-within {
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 3px var(--accent-glow, rgba(59,130,246,0.25));
 }
 
 .weather-card-hover {
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.3s ease;
 }
-
 .weather-card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
 }
