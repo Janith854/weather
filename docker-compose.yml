@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  backend:
+    container_name: weathersphere-backend
+
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+
+    ports:
+      - "5000:5000"
+
+    env_file:
+      - ./server/.env
+
+    restart: unless-stopped
+
+    networks:
+      - weather-network
+
+  frontend:
+    container_name: weathersphere-client
+
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+
+    ports:
+      - "3000:80"
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped
+
+    networks:
+      - weather-network
+
+networks:
+  weather-network:
+    driver: bridge
