@@ -1,4 +1,4 @@
-# WeatherSphere
+# WeatherSphere - devops
 
 WeatherSphere is a production-ready MERN stack weather dashboard. Search any city worldwide, view current conditions, hourly trends, and a 5-day forecast powered by the OpenWeatherMap API. Save favorite cities and browse recent searches stored in MongoDB Atlas.
 
