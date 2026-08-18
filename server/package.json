@@ -17,6 +17,7 @@
     "express-validator": "^7.2.1",
     "helmet": "^8.0.0",
     "mongoose": "^8.9.3",
-    "morgan": "^1.10.0"
+    "morgan": "^1.10.0",
+    "prom-client": "^15.1.3"
   }
 }
