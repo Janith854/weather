@@ -9,7 +9,7 @@ export default function AppLayout() {
   return (
     <>
       <WeatherBackground />
-      <div className="min-h-screen px-4 py-4 md:px-6 md:py-6">
+      <div className="app-layout-wrapper min-h-screen px-4 py-4 md:px-6 md:py-6">
         <div className="mx-auto flex min-h-[calc(100vh-2rem)] max-w-6xl flex-col">
           <Navbar />
           <motion.main

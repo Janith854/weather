@@ -45,7 +45,7 @@ export default function SearchBar({ value, onChange, onSubmit, loading, disabled
         initial={false}
         animate={focused ? { scale: 1.01 } : { scale: 1 }}
         transition={{ duration: 0.2 }}
-        className="search-glow glass-panel flex w-full items-center gap-3 rounded-2xl px-5 py-4 transition-all"
+        className="search-bar-form search-glow glass-panel flex w-full items-center gap-3 rounded-2xl px-5 py-4 transition-all"
         style={{ border: focused ? '1px solid var(--accent)' : '1px solid var(--glass-border)' }}
       >
         {/* Search icon / spinner */}
@@ -65,7 +65,7 @@ export default function SearchBar({ value, onChange, onSubmit, loading, disabled
           onFocus={() => setFocused(true)}
           onBlur={() => setTimeout(() => setFocused(false), 150)}
           placeholder="Search any city worldwide…"
-          className="w-full bg-transparent text-base font-medium outline-none placeholder:font-normal"
+          className="search-bar-input w-full bg-transparent text-base font-medium outline-none placeholder:font-normal"
           style={{ color: 'var(--text-primary)', caretColor: 'var(--accent)' }}
           style2={{ '::placeholder': { color: 'var(--text-muted)' } }}
           aria-label="City search"
@@ -98,7 +98,7 @@ export default function SearchBar({ value, onChange, onSubmit, loading, disabled
           disabled={disabled || loading}
           whileTap={{ scale: 0.95 }}
           whileHover={{ scale: 1.04 }}
-          className="shrink-0 rounded-xl px-5 py-2 text-sm font-semibold text-white transition-all disabled:cursor-not-allowed disabled:opacity-60"
+          className="search-submit-btn shrink-0 rounded-xl px-5 py-2 text-sm font-semibold text-white transition-all disabled:cursor-not-allowed disabled:opacity-60"
           style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-hover))', boxShadow: '0 4px 14px var(--accent-glow)' }}
           id="search-submit-btn"
         >

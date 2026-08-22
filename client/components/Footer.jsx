@@ -11,7 +11,7 @@ export default function Footer() {
       transition={{ duration: 0.5, delay: 0.3 }}
       className="mt-12 glass-panel rounded-3xl px-6 py-8"
     >
-      <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
+      <div className="footer-grid mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
         {/* Brand */}
         <div>
           <div className="mb-3 flex items-center gap-2.5">
@@ -80,7 +80,7 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div
-        className="mt-8 flex flex-col items-center justify-between gap-2 border-t pt-5 text-center text-xs sm:flex-row sm:text-left"
+        className="footer-bottom mt-8 flex flex-col items-center justify-between gap-2 border-t pt-5 text-center text-xs sm:flex-row sm:text-left"
         style={{ borderColor: 'var(--glass-border)', color: 'var(--text-muted)' }}
       >
         <p>© {new Date().getFullYear()} WeatherSphere. All rights reserved.</p>

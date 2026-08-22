@@ -7,10 +7,29 @@ import {
   useState,
 } from 'react';
 import * as favoritesApi from '../services/favoritesApi.js';
-import * as recentApi from '../services/recentApi.js';
 import { useToast } from './ToastContext.jsx';
 
 const FavoritesContext = createContext(null);
+
+const RECENT_STORAGE_KEY = 'weathersphere_recent_searches';
+const MAX_RECENT = 10;
+
+function readRecentFromStorage() {
+  try {
+    const raw = localStorage.getItem(RECENT_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeRecentToStorage(items) {
+  try {
+    localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(items));
+  } catch {
+    // localStorage full or unavailable — silently ignore
+  }
+}
 
 export function FavoritesProvider({ children }) {
   const toast = useToast();
@@ -31,17 +50,17 @@ export function FavoritesProvider({ children }) {
     }
   }, [toast]);
 
-  const refreshRecent = useCallback(async () => {
+  const refreshRecent = useCallback(() => {
     setLoadingRecent(true);
     try {
-      const data = await recentApi.getRecentSearches();
+      const data = readRecentFromStorage();
       setRecentSearches(data);
-    } catch (error) {
-      toast.error(error.message);
+    } catch {
+      setRecentSearches([]);
     } finally {
       setLoadingRecent(false);
     }
-  }, [toast]);
+  }, []);
 
   useEffect(() => {
     refreshFavorites();
@@ -79,9 +98,17 @@ export function FavoritesProvider({ children }) {
   );
 
   const recordRecentSearch = useCallback(
-    async ({ city, country }) => {
+    ({ city, country }) => {
       try {
-        const updated = await recentApi.saveRecentSearch({ city, country });
+        const existing = readRecentFromStorage();
+        // Remove duplicate if present (case-insensitive match)
+        const filtered = existing.filter(
+          (item) =>
+            !(item.city.toLowerCase() === city.toLowerCase() &&
+              item.country.toUpperCase() === country.toUpperCase())
+        );
+        const updated = [{ city, country, searchedAt: new Date().toISOString() }, ...filtered].slice(0, MAX_RECENT);
+        writeRecentToStorage(updated);
         setRecentSearches(updated);
       } catch {
         // Non-blocking: weather UI still works if recent save fails
@@ -89,6 +116,11 @@ export function FavoritesProvider({ children }) {
     },
     []
   );
+
+  const clearRecentSearches = useCallback(() => {
+    writeRecentToStorage([]);
+    setRecentSearches([]);
+  }, []);
 
   const isFavorite = useCallback(
     (city, country) =>
@@ -123,6 +155,7 @@ export function FavoritesProvider({ children }) {
       addFavorite,
       removeFavorite,
       recordRecentSearch,
+      clearRecentSearches,
       isFavorite,
       getFavoriteId,
     }),
@@ -136,6 +169,7 @@ export function FavoritesProvider({ children }) {
       addFavorite,
       removeFavorite,
       recordRecentSearch,
+      clearRecentSearches,
       isFavorite,
       getFavoriteId,
     ]

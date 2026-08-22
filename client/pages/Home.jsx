@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { FiTrash2 } from 'react-icons/fi';
 import SearchBar from '../components/SearchBar.jsx';
 import WeatherCard from '../components/WeatherCard.jsx';
 import ForecastCard, { containerVariants } from '../components/ForecastCard.jsx';
@@ -15,13 +16,7 @@ import { useFavorites } from '../context/FavoritesContext.jsx';
 /* ── Popular cities quick-select ─────────────────────── */
 const POPULAR_CITIES = ['London', 'Tokyo', 'New York', 'Paris', 'Sydney', 'Dubai'];
 
-/* ── Feature cards shown in empty state ──────────────── */
-const FEATURES = [
-  { emoji: '🌡️', title: 'Live Conditions',  desc: 'Real-time temperature, humidity, pressure & more' },
-  { emoji: '📅', title: '5-Day Forecast',    desc: 'Daily high/low temps, wind, rain probability' },
-  { emoji: '⏱️', title: 'Hourly Trends',     desc: 'Hour-by-hour forecast with rain chance' },
-  { emoji: '⭐', title: 'Favorites',          desc: 'Save your most-visited cities for instant access' },
-];
+
 
 /* ── Floating cloud SVG used in hero ─────────────────── */
 function HeroIllustration() {
@@ -94,7 +89,7 @@ export default function Home() {
   } = useWeatherSearch();
 
   const {
-    recentSearches, loadingRecent, isFavorite, getFavoriteId, addFavorite, removeFavorite,
+    recentSearches, loadingRecent, isFavorite, getFavoriteId, addFavorite, removeFavorite, clearRecentSearches,
   } = useFavorites();
 
   const [favoriteLoading, setFavoriteLoading] = useState(false);
@@ -157,7 +152,7 @@ export default function Home() {
                 🌐 Live · Global · Free
               </div>
               <h1
-                className="text-4xl font-black leading-tight md:text-6xl"
+                className="hero-heading text-4xl font-black leading-tight md:text-6xl"
                 style={{ color: 'var(--text-primary)', letterSpacing: '-0.03em' }}
               >
                 Real-Time{' '}
@@ -214,26 +209,7 @@ export default function Home() {
               </div>
             </motion.div>
 
-            {/* Feature cards */}
-            <motion.div
-              className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.5 }}
-            >
-              {FEATURES.map((f, i) => (
-                <motion.div
-                  key={f.title}
-                  whileHover={{ y: -5, scale: 1.02 }}
-                  transition={{ type: 'spring', stiffness: 350, damping: 22 }}
-                  className="glass-panel rounded-2xl p-4 text-left"
-                >
-                  <div className="mb-2 text-3xl">{f.emoji}</div>
-                  <h3 className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>{f.title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>{f.desc}</p>
-                </motion.div>
-              ))}
-            </motion.div>
+
           </motion.section>
         )}
       </AnimatePresence>
@@ -269,9 +245,29 @@ export default function Home() {
             exit={{ opacity: 0 }}
             className="glass-panel rounded-2xl p-4"
           >
-            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
-              🕐 Recent Searches
-            </h2>
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                🕐 Recent Searches
+              </h2>
+              <motion.button
+                type="button"
+                onClick={clearRecentSearches}
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.93 }}
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all"
+                style={{
+                  background: 'var(--glass-bg)',
+                  border: '1px solid var(--glass-border)',
+                  color: 'var(--text-muted)',
+                  backdropFilter: 'blur(8px)',
+                }}
+                id="clear-history-btn"
+                aria-label="Clear all recent searches"
+              >
+                <FiTrash2 size={12} />
+                Clear All
+              </motion.button>
+            </div>
             <RecentSearchList
               items={recentSearches}
               loading={loadingRecent}
