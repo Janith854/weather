@@ -9,9 +9,9 @@ export default function Footer() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5, delay: 0.3 }}
-      className="mt-12 glass-panel rounded-3xl px-6 py-8"
+      className="mt-8 sm:mt-12 glass-panel rounded-2xl sm:rounded-3xl px-4 py-6 sm:px-6 sm:py-8"
     >
-      <div className="footer-grid mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
+      <div className="footer-grid mx-auto grid max-w-6xl gap-6 sm:gap-8 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
         {/* Brand */}
         <div>
           <div className="mb-3 flex items-center gap-2.5">

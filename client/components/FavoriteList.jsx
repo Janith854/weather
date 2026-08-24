@@ -54,7 +54,7 @@ export default function FavoriteList({ favorites, loading, onRemove, onSelect, s
   }
 
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Favorite cities">
+    <ul className="grid gap-2.5 sm:gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" aria-label="Favorite cities">
       <AnimatePresence>
         {favorites.map((fav, idx) => (
           <motion.li
@@ -67,28 +67,28 @@ export default function FavoriteList({ favorites, loading, onRemove, onSelect, s
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ type: 'spring', stiffness: 350, damping: 22 }}
-              className="glass-panel flex items-center justify-between rounded-2xl p-4"
+              className="glass-panel flex items-center justify-between rounded-2xl p-3 sm:p-4 gap-2"
             >
               {/* City info */}
               <button
                 type="button"
                 onClick={() => onSelect?.(fav.city)}
-                className="flex flex-1 items-center gap-3 text-left"
+                className="flex flex-1 items-center gap-2.5 sm:gap-3 text-left min-w-0 overflow-hidden cursor-pointer"
               >
                 {/* Emoji icon */}
                 <div
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-2xl"
+                  className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl text-xl sm:text-2xl"
                   style={{ background: 'var(--glass-bg)', border: '1px solid var(--glass-border)' }}
                 >
                   {WEATHER_EMOJIS[fav.weatherMain] ?? '🌡️'}
                 </div>
-                <div>
-                  <p className="font-semibold leading-tight" style={{ color: 'var(--text-primary)' }}>
+                <div className="min-w-0 flex-1 overflow-hidden">
+                  <p className="font-semibold leading-tight truncate text-sm sm:text-base" style={{ color: 'var(--text-primary)' }}>
                     {fav.city}
                   </p>
-                  <div className="mt-0.5 flex items-center gap-1 text-xs" style={{ color: 'var(--text-muted)' }}>
-                    <FiMapPin size={10} />
-                    {fav.country}
+                  <div className="mt-0.5 flex items-center gap-1 text-xs truncate" style={{ color: 'var(--text-muted)' }}>
+                    <FiMapPin size={10} className="shrink-0" />
+                    <span className="truncate">{fav.country}</span>
                   </div>
                 </div>
               </button>
@@ -100,13 +100,13 @@ export default function FavoriteList({ favorites, loading, onRemove, onSelect, s
                   onClick={() => onRemove(fav._id)}
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
-                  className="ml-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all"
+                  className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl transition-all cursor-pointer"
                   style={{ background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', color: 'var(--text-muted)' }}
                   onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(239,68,68,0.15)'; e.currentTarget.style.color = '#ef4444'; e.currentTarget.style.borderColor = 'rgba(239,68,68,0.3)'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--glass-bg)'; e.currentTarget.style.color = 'var(--text-muted)'; e.currentTarget.style.borderColor = 'var(--glass-border)'; }}
                   aria-label={`Remove ${fav.city} from favorites`}
                 >
-                  <FiTrash2 size={15} />
+                  <FiTrash2 size={14} />
                 </motion.button>
               )}
             </motion.div>

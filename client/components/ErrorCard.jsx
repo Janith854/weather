@@ -48,14 +48,14 @@ export default function ErrorCard({ message = '', onRetry }) {
       initial={{ opacity: 0, scale: 0.9, y: 12 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.4, type: 'spring', stiffness: 300, damping: 24 }}
-      className="glass-panel rounded-3xl p-6 text-center"
+      className="glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-center"
       style={{ border: `1px solid ${v.border}`, background: v.bg }}
       role="alert"
       id="error-card"
     >
       {/* Emoji */}
       <div
-        className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full text-3xl"
+        className="mx-auto mb-3 sm:mb-4 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full text-2xl sm:text-3xl"
         style={{ background: v.bg, border: `2px solid ${v.border}` }}
       >
         {v.emoji}

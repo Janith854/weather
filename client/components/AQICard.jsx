@@ -34,35 +34,35 @@ export default function AQICard({ aqi }) {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: 0.2 }}
-      className="glass-panel rounded-3xl p-5 md:p-6"
+      className="glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-5 md:p-6"
       id="aqi-card"
     >
       {/* Header */}
-      <div className="mb-4 flex items-center justify-between">
-        <div className="flex items-center gap-2">
+      <div className="mb-3 sm:mb-4 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
           <div
-            className="flex h-9 w-9 items-center justify-center rounded-xl"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl"
             style={{ background: level.bg, color: level.color }}
           >
             <FiActivity size={18} />
           </div>
-          <div>
-            <h3 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
+          <div className="min-w-0">
+            <h3 className="text-sm sm:text-base font-bold truncate" style={{ color: 'var(--text-primary)' }}>
               Air Quality Index
             </h3>
-            <p className="text-xs" style={{ color: 'var(--text-muted)' }}>Current conditions</p>
+            <p className="text-[11px] sm:text-xs truncate" style={{ color: 'var(--text-muted)' }}>Current conditions</p>
           </div>
         </div>
 
         {/* AQI value badge */}
         <div
-          className="flex flex-col items-center rounded-2xl px-4 py-2"
+          className="flex flex-col items-center rounded-xl sm:rounded-2xl px-3 py-1.5 sm:px-4 sm:py-2 shrink-0"
           style={{ background: level.bg, border: `1px solid ${level.color}40` }}
         >
-          <span className="text-2xl font-black leading-none" style={{ color: level.color }}>
+          <span className="text-xl sm:text-2xl font-black leading-none" style={{ color: level.color }}>
             {aqi}
           </span>
-          <span className="text-xs font-semibold" style={{ color: level.color }}>
+          <span className="text-[11px] sm:text-xs font-semibold" style={{ color: level.color }}>
             {level.label}
           </span>
         </div>

@@ -11,15 +11,15 @@ export default function HourlyForecast({ hourly = [] }) {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: 0.15 }}
-      className="glass-panel rounded-3xl p-5"
+      className="glass-panel rounded-2xl sm:rounded-3xl p-3.5 sm:p-5"
       id="hourly-forecast"
     >
-      <h3 className="mb-4 text-base font-bold" style={{ color: 'var(--text-primary)' }}>
+      <h3 className="mb-3 sm:mb-4 text-sm sm:text-base font-bold" style={{ color: 'var(--text-primary)' }}>
         Hourly Forecast
       </h3>
 
       {/* Scrollable row */}
-      <div className="no-scrollbar flex gap-3 overflow-x-auto pb-1">
+      <div className="no-scrollbar flex gap-2 sm:gap-3 overflow-x-auto pb-1.5 pt-0.5 touch-pan-x" style={{ WebkitOverflowScrolling: 'touch' }}>
         {hourly.map((slot, idx) => {
           const timeLabel = new Date(slot.dt * 1000).toLocaleTimeString([], {
             hour: '2-digit', minute: '2-digit',
@@ -34,11 +34,11 @@ export default function HourlyForecast({ hourly = [] }) {
               transition={{ duration: 0.3, delay: idx * 0.04 }}
               whileHover={{ y: -6, scale: 1.04 }}
               style={{
-                minWidth: 100,
+                minWidth: 92,
                 background: 'var(--glass-bg)',
                 border: '1px solid var(--glass-border)',
-                borderRadius: 16,
-                padding: '12px 10px',
+                borderRadius: 14,
+                padding: '10px 8px',
                 textAlign: 'center',
                 cursor: 'default',
                 flexShrink: 0,
@@ -51,7 +51,7 @@ export default function HourlyForecast({ hourly = [] }) {
               }}
             >
               {/* Time */}
-              <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+              <p className="text-[11px] sm:text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
                 {timeLabel}
               </p>
 
@@ -59,7 +59,7 @@ export default function HourlyForecast({ hourly = [] }) {
               <img
                 src={iconUrl(slot.icon)}
                 alt={slot.description}
-                style={{ width: 48, height: 48, margin: '4px auto', filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.2))' }}
+                style={{ width: 42, height: 42, margin: '2px auto', filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.2))' }}
               />
 
               {/* Temp */}

@@ -184,7 +184,7 @@ export default function Home() {
               <p className="mb-3 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
                 🌍 Popular Cities
               </p>
-              <div className="flex flex-wrap justify-center gap-2">
+              <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
                 {POPULAR_CITIES.map((city, i) => (
                   <motion.button
                     key={city}
@@ -195,7 +195,7 @@ export default function Home() {
                     transition={{ delay: 0.4 + i * 0.06, duration: 0.3 }}
                     whileHover={{ scale: 1.08, y: -2 }}
                     whileTap={{ scale: 0.95 }}
-                    className="rounded-full px-4 py-2 text-sm font-medium transition-all"
+                    className="rounded-full px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer"
                     style={{
                       background: 'var(--glass-bg)',
                       border: '1px solid var(--glass-border)',
@@ -344,7 +344,7 @@ export default function Home() {
                   📅 5-Day Forecast
                 </h3>
                 <motion.div
-                  className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
+                  className="grid gap-2.5 sm:gap-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
                   variants={containerVariants}
                   initial="hidden"
                   animate="show"

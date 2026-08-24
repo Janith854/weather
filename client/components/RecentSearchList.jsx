@@ -25,7 +25,7 @@ export default function RecentSearchList({ items, loading, onSelect }) {
   }
 
   return (
-    <ul className="flex flex-wrap gap-2" aria-label="Recent searches">
+    <ul className="flex flex-wrap gap-1.5 sm:gap-2" aria-label="Recent searches">
       <AnimatePresence initial={false}>
         {items.map((item, idx) => (
           <motion.li
@@ -34,13 +34,14 @@ export default function RecentSearchList({ items, loading, onSelect }) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             transition={{ duration: 0.2, delay: idx * 0.04 }}
+            className="max-w-full"
           >
             <motion.button
               type="button"
               onClick={() => onSelect(item.city)}
               whileHover={{ scale: 1.06, y: -2 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-all"
+              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-3 py-1 sm:px-3.5 sm:py-1.5 text-xs sm:text-sm font-medium transition-all max-w-full cursor-pointer"
               style={{
                 background: 'var(--glass-bg)',
                 border: '1px solid var(--glass-border)',
@@ -48,9 +49,9 @@ export default function RecentSearchList({ items, loading, onSelect }) {
                 backdropFilter: 'blur(8px)',
               }}
             >
-              <FiClock size={11} style={{ color: 'var(--text-accent)' }} />
-              {item.city}
-              <span style={{ color: 'var(--text-muted)', fontSize: '0.7rem' }}>{item.country}</span>
+              <FiClock size={11} className="shrink-0" style={{ color: 'var(--text-accent)' }} />
+              <span className="truncate">{item.city}</span>
+              <span className="shrink-0" style={{ color: 'var(--text-muted)', fontSize: '0.7rem' }}>{item.country}</span>
             </motion.button>
           </motion.li>
         ))}

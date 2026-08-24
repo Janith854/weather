@@ -24,17 +24,17 @@ function StatCard({ icon: Icon, label, value, accent = false }) {
     <motion.div
       whileHover={{ y: -3, scale: 1.02 }}
       transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-      className="stat-card flex items-start gap-3"
+      className="stat-card flex items-start gap-1.5 sm:gap-2.5 md:gap-3 min-w-0 overflow-hidden"
     >
       <div
-        className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+        className="mt-0.5 flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg"
         style={{ background: accent ? 'var(--accent-glow)' : 'var(--glass-bg)', color: accent ? 'var(--accent)' : 'var(--text-muted)' }}
       >
-        <Icon size={16} />
+        <Icon className="text-xs sm:text-sm md:text-base shrink-0" />
       </div>
-      <div className="min-w-0">
-        <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>{label}</p>
-        <p className="mt-0.5 text-sm font-semibold leading-tight" style={{ color: 'var(--text-primary)' }}>{value}</p>
+      <div className="min-w-0 flex-1 overflow-hidden">
+        <p className="text-[10px] sm:text-xs font-medium truncate" style={{ color: 'var(--text-muted)' }}>{label}</p>
+        <p className="mt-0.5 text-xs sm:text-sm font-semibold leading-tight truncate sm:break-words" style={{ color: 'var(--text-primary)' }}>{value}</p>
       </div>
     </motion.div>
   );
@@ -79,32 +79,32 @@ export default function WeatherCard({ weather, isFavorite, onToggleFavorite, fav
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
-      className="glass-panel rounded-3xl p-6 md:p-8"
+      className="glass-panel rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 md:p-8"
       id="weather-card"
     >
       {/* ── Top row: location + icon ── */}
-      <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+      <div className="flex flex-col-reverse sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-6">
         {/* Left: city info + temp */}
-        <div className="flex-1">
-          <div className="flex items-center gap-2">
-            <FiMapPin size={16} style={{ color: 'var(--text-accent)' }} />
-            <h2 className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <FiMapPin size={16} className="shrink-0" style={{ color: 'var(--text-accent)' }} />
+            <h2 className="text-base sm:text-xl font-bold truncate" style={{ color: 'var(--text-primary)' }}>
               {city}
-              <span className="ml-2 text-base font-medium" style={{ color: 'var(--text-muted)' }}>
+              <span className="ml-1.5 sm:ml-2 text-xs sm:text-base font-medium" style={{ color: 'var(--text-muted)' }}>
                 {country}
               </span>
             </h2>
           </div>
 
-          <p className="mt-1 text-sm capitalize font-medium" style={{ color: 'var(--text-muted)' }}>
+          <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm capitalize font-medium" style={{ color: 'var(--text-muted)' }}>
             {description}
           </p>
 
           {/* Big temperature */}
           <motion.p
-            className="mt-5 font-black leading-none"
+            className="mt-2 sm:mt-5 font-black leading-none"
             style={{
-              fontSize: 'clamp(4rem, 10vw, 7rem)',
+              fontSize: 'clamp(2.75rem, 8vw, 6rem)',
               color: 'var(--text-primary)',
               letterSpacing: '-0.04em',
             }}
@@ -114,8 +114,8 @@ export default function WeatherCard({ weather, isFavorite, onToggleFavorite, fav
           >
             {Math.round(temperature)}
             <span
-              className="text-3xl font-semibold"
-              style={{ color: 'var(--text-muted)', verticalAlign: 'super', fontSize: '2rem' }}
+              className="text-xl sm:text-3xl font-semibold"
+              style={{ color: 'var(--text-muted)', verticalAlign: 'super', fontSize: 'clamp(1.25rem, 3.5vw, 2rem)' }}
             >
               °C
             </span>
@@ -128,7 +128,7 @@ export default function WeatherCard({ weather, isFavorite, onToggleFavorite, fav
             disabled={favoriteLoading}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all disabled:opacity-60"
+            className="mt-3 sm:mt-5 inline-flex items-center gap-1.5 sm:gap-2 rounded-xl px-3 py-1.5 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-semibold transition-all disabled:opacity-60 cursor-pointer"
             style={
               isFavorite
                 ? { background: 'linear-gradient(135deg, #f43f5e, #e11d48)', color: '#ffffff', boxShadow: '0 4px 14px rgba(244,63,94,0.35)' }
@@ -140,7 +140,7 @@ export default function WeatherCard({ weather, isFavorite, onToggleFavorite, fav
               animate={isFavorite ? { scale: [1, 1.3, 1] } : { scale: 1 }}
               transition={{ duration: 0.3 }}
             >
-              <FiHeart className={isFavorite ? 'fill-current' : ''} size={15} />
+              <FiHeart className={isFavorite ? 'fill-current' : ''} size={14} />
             </motion.span>
             {isFavorite ? 'Remove Favorite' : 'Add to Favorites'}
           </motion.button>
@@ -148,18 +148,18 @@ export default function WeatherCard({ weather, isFavorite, onToggleFavorite, fav
 
         {/* Right: weather icon */}
         <motion.div
-          className="flex flex-col items-center gap-2"
-          animate={{ y: [0, -10, 0] }}
+          className="flex flex-col items-center sm:items-end gap-1.5 sm:gap-2 shrink-0"
+          animate={{ y: [0, -8, 0] }}
           transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
         >
           <img
             src={iconUrl(icon)}
             alt={description}
-            className="h-36 w-36 drop-shadow-2xl md:h-44 md:w-44"
+            className="h-28 w-28 sm:h-36 sm:w-36 md:h-44 md:w-44 drop-shadow-2xl object-contain"
             style={{ filter: 'drop-shadow(0 8px 24px rgba(0,0,0,0.25))' }}
           />
           <span
-            className="rounded-full px-3 py-1 text-xs font-semibold capitalize"
+            className="rounded-full px-2.5 py-0.5 sm:px-3 sm:py-1 text-[11px] sm:text-xs font-semibold capitalize text-center"
             style={{ background: 'var(--accent-glow)', color: 'var(--text-accent)', border: '1px solid var(--glass-border)' }}
           >
             {description}
@@ -168,17 +168,17 @@ export default function WeatherCard({ weather, isFavorite, onToggleFavorite, fav
       </div>
 
       {/* ── Divider ── */}
-      <div className="my-6 h-px" style={{ background: 'var(--glass-border)' }} />
+      <div className="my-4 sm:my-6 h-px" style={{ background: 'var(--glass-border)' }} />
 
       {/* ── Stats grid ── */}
       <motion.div
-        className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"
+        className="grid grid-cols-2 gap-2 sm:gap-3 sm:grid-cols-3 lg:grid-cols-4"
         variants={containerVariants}
         initial="hidden"
         animate="show"
       >
         {stats.map((s) => (
-          <motion.div key={`${s.label}-${s.value}`} variants={itemVariants}>
+          <motion.div key={`${s.label}-${s.value}`} variants={itemVariants} className="min-w-0">
             <StatCard {...s} />
           </motion.div>
         ))}
