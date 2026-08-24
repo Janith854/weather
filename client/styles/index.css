@@ -367,12 +367,23 @@ body {
 }
 
 /* ============================================================
+   NAVBAR BUTTON LABELS: Icon-only on mobile/tablet (< 768px)
+   ============================================================ */
+.nav-btn-text {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .nav-btn-text {
+    display: inline !important;
+  }
+}
+
+/* ============================================================
    RESPONSIVE: TABLET (max-width: 768px)
    ============================================================ */
 @media (max-width: 768px) {
-  /* Hide nav link text on mobile and tablet so ThemeToggle is always fully visible */
-  .navbar-nav .navbar-nav-link span,
-  .navbar-nav-link span {
+  .nav-btn-text {
     display: none !important;
   }
 
