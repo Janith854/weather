@@ -126,23 +126,23 @@ export default function WeatherCard({ weather, isFavorite, onToggleFavorite, fav
             type="button"
             onClick={onToggleFavorite}
             disabled={favoriteLoading}
-            whileHover={{ scale: 1.04 }}
+            whileHover={{ scale: 1.03, y: -1 }}
             whileTap={{ scale: 0.96 }}
-            className="mt-3 sm:mt-5 inline-flex items-center gap-1.5 sm:gap-2 rounded-xl px-3 py-1.5 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-semibold transition-all disabled:opacity-60 cursor-pointer"
-            style={
+            className={`mt-3.5 sm:mt-5 btn-base px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-bold gap-2 min-h-[38px] sm:min-h-[42px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
               isFavorite
-                ? { background: 'linear-gradient(135deg, #f43f5e, #e11d48)', color: '#ffffff', boxShadow: '0 4px 14px rgba(244,63,94,0.35)' }
-                : { background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', color: 'var(--text-primary)' }
-            }
+                ? 'bg-gradient-to-r from-rose-500 via-rose-600 to-pink-600 text-white shadow-lg shadow-rose-500/30 border border-rose-400/40 focus-visible:ring-rose-500'
+                : 'btn-glass text-slate-700 dark:text-slate-200 hover:border-rose-400 hover:text-rose-500 dark:hover:text-rose-400 focus-visible:ring-blue-500'
+            }`}
             id="favorite-toggle-btn"
           >
             <motion.span
-              animate={isFavorite ? { scale: [1, 1.3, 1] } : { scale: 1 }}
+              animate={isFavorite ? { scale: [1, 1.35, 1] } : { scale: 1 }}
               transition={{ duration: 0.3 }}
+              className="flex items-center justify-center"
             >
-              <FiHeart className={isFavorite ? 'fill-current' : ''} size={14} />
+              <FiHeart className={isFavorite ? 'fill-current text-white' : ''} size={15} />
             </motion.span>
-            {isFavorite ? 'Remove Favorite' : 'Add to Favorites'}
+            <span>{isFavorite ? 'Remove Favorite' : 'Add to Favorites'}</span>
           </motion.button>
         </div>
 

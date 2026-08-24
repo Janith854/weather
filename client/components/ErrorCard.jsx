@@ -84,13 +84,13 @@ export default function ErrorCard({ message = '', onRetry }) {
         <motion.button
           type="button"
           onClick={onRetry}
-          whileHover={{ scale: 1.04 }}
+          whileHover={{ scale: 1.04, y: -1 }}
           whileTap={{ scale: 0.96 }}
-          className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition-all"
-          style={{ background: `linear-gradient(135deg, ${v.color}cc, ${v.color})`, boxShadow: `0 4px 14px ${v.color}40` }}
+          className="btn-base px-6 py-2.5 text-sm font-bold text-white shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+          style={{ background: `linear-gradient(135deg, ${v.color}, ${v.color}dd)`, boxShadow: `0 4px 16px ${v.color}50` }}
           id="error-retry-btn"
         >
-          <FiRefreshCw size={14} />
+          <FiRefreshCw size={15} className="mr-2" />
           Try Again
         </motion.button>
       )}

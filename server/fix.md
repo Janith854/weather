@@ -1,16 +1,16 @@
-Make the entire WeatherSphere application fully responsive for all devices, including mobile phones, tablets, laptops, and desktop PCs.
+Improve the entire WeatherSphere website UI to look more professional, modern, and user-friendly.
 
-Fix the navigation bar and theme toggle icon issue shown on mobile screens. Ensure no elements are cut off or overflow horizontally.
+Redesign the navigation bar and all buttons with a clean premium style. Make buttons easy to use, visually consistent, properly sized, and responsive on mobile, tablet, laptop, and desktop screens.
 
 Requirements:
-- Support all screen sizes properly
-- No horizontal scrolling
-- Navigation items should adapt to smaller screens
-- Theme toggle icon must always be fully visible
-- Use responsive CSS/Tailwind with flexbox, grid, media queries, %, clamp(), and max-width where appropriate
-- Avoid fixed widths that cause layout issues
-- Keep the current design and functionality unchanged
-- Make the entire website responsive, not only the navbar
-- Test and fix mobile, tablet, and desktop layouts
-
-Do not change the existing design, colors, or features. Only improve responsiveness and fix overflow/layout issues.
+- Create a professional and modern navigation bar
+- Improve Home, Favorites, Search, and all other buttons
+- Add clear hover, active, focus, and disabled states
+- Use consistent spacing, border radius, icons, typography, and sizing
+- Ensure touch-friendly button sizes on mobile devices
+- Theme toggle must always be visible and easy to access
+- No UI elements should overflow or be cut off
+- Make the entire UI fully responsive for all screen sizes
+- Keep the existing WeatherSphere branding, colors, features, and functionality
+- Do not remove any existing functionality
+- Focus only on improving UI/UX, responsiveness, and professional appearance

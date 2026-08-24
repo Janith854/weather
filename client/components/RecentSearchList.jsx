@@ -39,19 +39,13 @@ export default function RecentSearchList({ items, loading, onSelect }) {
             <motion.button
               type="button"
               onClick={() => onSelect(item.city)}
-              whileHover={{ scale: 1.06, y: -2 }}
+              whileHover={{ scale: 1.05, y: -1 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-3 py-1 sm:px-3.5 sm:py-1.5 text-xs sm:text-sm font-medium transition-all max-w-full cursor-pointer"
-              style={{
-                background: 'var(--glass-bg)',
-                border: '1px solid var(--glass-border)',
-                color: 'var(--text-secondary)',
-                backdropFilter: 'blur(8px)',
-              }}
+              className="chip-interactive px-3 py-1.5 sm:px-3.5 sm:py-1.5 text-xs sm:text-sm font-medium gap-1.5 max-w-full"
             >
-              <FiClock size={11} className="shrink-0" style={{ color: 'var(--text-accent)' }} />
+              <FiClock size={12} className="shrink-0" style={{ color: 'var(--text-accent)' }} />
               <span className="truncate">{item.city}</span>
-              <span className="shrink-0" style={{ color: 'var(--text-muted)', fontSize: '0.7rem' }}>{item.country}</span>
+              <span className="shrink-0 font-normal" style={{ color: 'var(--text-muted)', fontSize: '0.725rem' }}>{item.country}</span>
             </motion.button>
           </motion.li>
         ))}

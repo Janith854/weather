@@ -41,10 +41,9 @@ export default function FavoriteList({ favorites, loading, onRemove, onSelect, s
         </p>
         <Link to="/">
           <motion.span
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
-            className="mt-1 inline-block rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
-            style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-hover))', boxShadow: '0 4px 14px var(--accent-glow)' }}
+            className="btn-base btn-primary mt-2 px-6 py-2.5 text-sm font-bold shadow-lg shadow-blue-500/25"
           >
             Search Cities
           </motion.span>
@@ -65,25 +64,25 @@ export default function FavoriteList({ favorites, loading, onRemove, onSelect, s
             transition={{ duration: 0.3, delay: idx * 0.06 }}
           >
             <motion.div
-              whileHover={{ y: -4 }}
+              whileHover={{ y: -3 }}
               transition={{ type: 'spring', stiffness: 350, damping: 22 }}
-              className="glass-panel flex items-center justify-between rounded-2xl p-3 sm:p-4 gap-2"
+              className="glass-panel flex items-center justify-between rounded-2xl p-3.5 sm:p-4 gap-2.5 transition-all hover:border-blue-300 dark:hover:border-sky-500/40"
             >
-              {/* City info */}
+              {/* City info button */}
               <button
                 type="button"
                 onClick={() => onSelect?.(fav.city)}
-                className="flex flex-1 items-center gap-2.5 sm:gap-3 text-left min-w-0 overflow-hidden cursor-pointer"
+                className="flex flex-1 items-center gap-2.5 sm:gap-3 text-left min-w-0 overflow-hidden cursor-pointer rounded-xl p-1 -m-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               >
                 {/* Emoji icon */}
                 <div
-                  className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl text-xl sm:text-2xl"
+                  className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl text-xl sm:text-2xl shadow-sm"
                   style={{ background: 'var(--glass-bg)', border: '1px solid var(--glass-border)' }}
                 >
                   {WEATHER_EMOJIS[fav.weatherMain] ?? '🌡️'}
                 </div>
                 <div className="min-w-0 flex-1 overflow-hidden">
-                  <p className="font-semibold leading-tight truncate text-sm sm:text-base" style={{ color: 'var(--text-primary)' }}>
+                  <p className="font-bold leading-tight truncate text-sm sm:text-base group-hover:text-blue-500" style={{ color: 'var(--text-primary)' }}>
                     {fav.city}
                   </p>
                   <div className="mt-0.5 flex items-center gap-1 text-xs truncate" style={{ color: 'var(--text-muted)' }}>
@@ -93,20 +92,18 @@ export default function FavoriteList({ favorites, loading, onRemove, onSelect, s
                 </div>
               </button>
 
-              {/* Remove */}
+              {/* Remove button */}
               {showRemove && (
                 <motion.button
                   type="button"
                   onClick={() => onRemove(fav._id)}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
-                  className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl transition-all cursor-pointer"
-                  style={{ background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', color: 'var(--text-muted)' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(239,68,68,0.15)'; e.currentTarget.style.color = '#ef4444'; e.currentTarget.style.borderColor = 'rgba(239,68,68,0.3)'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--glass-bg)'; e.currentTarget.style.color = 'var(--text-muted)'; e.currentTarget.style.borderColor = 'var(--glass-border)'; }}
+                  whileHover={{ scale: 1.08 }}
+                  whileTap={{ scale: 0.92 }}
+                  className="btn-danger-glass flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
                   aria-label={`Remove ${fav.city} from favorites`}
+                  title={`Remove ${fav.city} from favorites`}
                 >
-                  <FiTrash2 size={14} />
+                  <FiTrash2 size={15} />
                 </motion.button>
               )}
             </motion.div>

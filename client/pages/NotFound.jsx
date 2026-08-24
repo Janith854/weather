@@ -36,12 +36,11 @@ export default function NotFound() {
       <div className="flex flex-wrap justify-center gap-3">
         <Link to="/">
           <motion.span
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
-            className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
-            style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-hover))', boxShadow: '0 4px 14px var(--accent-glow)', display: 'inline-flex' }}
+            className="btn-base btn-primary px-6 py-2.5 text-sm font-bold shadow-lg shadow-blue-500/25 gap-2"
           >
-            <FiHome size={14} />
+            <FiHome size={15} />
             Back to Home
           </motion.span>
         </Link>

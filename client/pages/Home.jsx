@@ -193,15 +193,9 @@ export default function Home() {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.4 + i * 0.06, duration: 0.3 }}
-                    whileHover={{ scale: 1.08, y: -2 }}
+                    whileHover={{ scale: 1.06, y: -2 }}
                     whileTap={{ scale: 0.95 }}
-                    className="rounded-full px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer"
-                    style={{
-                      background: 'var(--glass-bg)',
-                      border: '1px solid var(--glass-border)',
-                      color: 'var(--text-secondary)',
-                      backdropFilter: 'blur(8px)',
-                    }}
+                    className="chip-interactive px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium"
                   >
                     {city}
                   </motion.button>
@@ -227,7 +221,7 @@ export default function Home() {
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="mt-2 flex items-center gap-2 text-sm"
+            className="mt-2 flex items-center gap-2 text-sm font-medium"
             style={{ color: '#f59e0b' }}
           >
             ⚠️ You appear to be offline. Weather data requires an internet connection.
@@ -243,24 +237,18 @@ export default function Home() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="glass-panel rounded-2xl p-4"
+            className="glass-panel rounded-2xl p-4 sm:p-5"
           >
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+              <h2 className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
                 🕐 Recent Searches
               </h2>
               <motion.button
                 type="button"
                 onClick={clearRecentSearches}
-                whileHover={{ scale: 1.06 }}
-                whileTap={{ scale: 0.93 }}
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all"
-                style={{
-                  background: 'var(--glass-bg)',
-                  border: '1px solid var(--glass-border)',
-                  color: 'var(--text-muted)',
-                  backdropFilter: 'blur(8px)',
-                }}
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.94 }}
+                className="btn-danger-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"
                 id="clear-history-btn"
                 aria-label="Clear all recent searches"
               >

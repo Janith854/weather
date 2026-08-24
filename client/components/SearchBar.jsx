@@ -43,10 +43,10 @@ export default function SearchBar({ value, onChange, onSubmit, loading, disabled
       <motion.form
         onSubmit={handleSubmit}
         initial={false}
-        animate={focused ? { scale: 1.005 } : { scale: 1 }}
+        animate={focused ? { scale: 1.003 } : { scale: 1 }}
         transition={{ duration: 0.2 }}
-        className="search-bar-form search-glow glass-panel flex w-full items-center gap-2 sm:gap-3 rounded-2xl px-3.5 py-3 sm:px-5 sm:py-4 transition-all"
-        style={{ border: focused ? '1px solid var(--accent)' : '1px solid var(--glass-border)' }}
+        className="search-bar-form search-glow glass-panel flex w-full items-center gap-2 sm:gap-3 rounded-2xl sm:rounded-3xl px-3 py-2.5 sm:px-5 sm:py-3.5 transition-all shadow-md"
+        style={{ borderColor: focused ? 'var(--accent)' : 'var(--glass-border)' }}
       >
         {/* Search icon / spinner */}
         <div style={{ color: focused ? 'var(--accent)' : 'var(--text-muted)', flexShrink: 0, transition: 'color 0.2s' }}>
@@ -82,7 +82,7 @@ export default function SearchBar({ value, onChange, onSubmit, loading, disabled
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.7 }}
               transition={{ duration: 0.15 }}
-              className="shrink-0 rounded-full p-1 transition-colors"
+              className="shrink-0 rounded-full p-1.5 transition-colors hover:bg-slate-200/50 dark:hover:bg-slate-700/50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               style={{ color: 'var(--text-muted)' }}
               aria-label="Clear search"
             >
@@ -91,17 +91,22 @@ export default function SearchBar({ value, onChange, onSubmit, loading, disabled
           )}
         </AnimatePresence>
 
-        {/* Submit */}
+        {/* Submit button */}
         <motion.button
           type="submit"
           disabled={disabled || loading}
-          whileTap={{ scale: 0.95 }}
-          whileHover={{ scale: 1.04 }}
-          className="search-submit-btn shrink-0 rounded-xl px-3.5 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-semibold text-white transition-all disabled:cursor-not-allowed disabled:opacity-60"
-          style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-hover))', boxShadow: '0 4px 14px var(--accent-glow)' }}
+          whileTap={{ scale: 0.96 }}
+          className="btn-base btn-primary shrink-0 px-4 py-2 sm:px-6 sm:py-2.5 text-xs sm:text-sm font-bold min-h-[38px] sm:min-h-[42px]"
           id="search-submit-btn"
         >
-          {loading ? 'Searching…' : 'Search'}
+          {loading ? (
+            <span className="flex items-center gap-1.5">
+              <span className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+              Searching…
+            </span>
+          ) : (
+            'Search'
+          )}
         </motion.button>
       </motion.form>
 
@@ -109,14 +114,14 @@ export default function SearchBar({ value, onChange, onSubmit, loading, disabled
       <AnimatePresence>
         {focused && !value && (
           <motion.div
-            initial={{ opacity: 0, y: -8, scale: 0.97 }}
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.97 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="glass-panel absolute left-0 right-0 top-full z-50 mt-2 max-h-60 overflow-y-auto rounded-2xl p-3 sm:p-4 shadow-xl"
+            className="glass-panel absolute left-0 right-0 top-full z-50 mt-2 max-h-64 overflow-y-auto rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl"
             id="popular-cities-dropdown"
           >
-            <p className="mb-2 sm:mb-3 text-[11px] sm:text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+            <p className="mb-2.5 sm:mb-3 text-[11px] sm:text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
               🌍 Popular Cities
             </p>
             <div className="flex flex-wrap gap-1.5 sm:gap-2">
@@ -125,14 +130,9 @@ export default function SearchBar({ value, onChange, onSubmit, loading, disabled
                   key={city}
                   type="button"
                   onClick={() => handleCityClick(city)}
-                  whileHover={{ scale: 1.06 }}
+                  whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="rounded-full px-2.5 py-1 sm:px-3 sm:py-1.5 text-xs sm:text-sm font-medium transition-all"
-                  style={{
-                    background: 'var(--glass-bg)',
-                    border: '1px solid var(--glass-border)',
-                    color: 'var(--text-secondary)',
-                  }}
+                  className="chip-interactive px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs sm:text-sm font-medium"
                 >
                   {city}
                 </motion.button>
